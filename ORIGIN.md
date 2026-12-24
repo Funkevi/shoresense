@@ -4,7 +4,7 @@ Original project implementation written in this workspace from the supplied spec
 
 Python Software Foundation embedded CPython 3.11.9, pip 25.1.1 MIT, official PyPI wheels recorded in requirements.lock. NumPy and Rasterio use BSD licensing, pyproj MIT, Qt for Python includes LGPL/GPL/commercial options. Redistribution review of all Qt modules, plugins, Chromium notices and bundled libraries remains open. The unsigned build is a private local test. Windows .NET Framework compiler and PowerShell used in place. No Inno Setup on PATH. Custom project installer uses .NET compression and SHA-256 verification.
 
-See [data register](docs/DATA.md) and [source hashes](sources.json). Contains modified Copernicus Sentinel data 2024. NOAA National Ocean Service. USACE ERDC CHL Field Research Facility and investigators acknowledged in the survey metadata and each run’s credits.txt. Research only, no commercial reproduction without permission. Keep data, screenshots and derived files out of public distribution pending review.
+See [data register](docs/DATA.md) and [source hashes](sources.json). Contains modified Copernicus Sentinel data 2024. NOAA National Ocean Service. USACE ERDC CHL Field Research Facility and investigators acknowledged in the survey metadata and each run’s credits.txt. Research only, no commercial reproduction without permission. Keep data and derived files out of public distribution pending review. On 2026-12-25 the project owner chose to publish the four interface screenshots with [credits](docs/CREDITS.md).
 
 Methods include McFeeters (1996) [NDWI](https://doi.org/10.1080/01431169608948714) and [satellite shoreline benchmarking](https://doi.org/10.1038/s43247-023-01001-2). No software from those studies was used.
 ## Multi-date sources
