@@ -14,6 +14,6 @@ flowchart TD
   H --> I[Project theme preference]
 ```
 
-web/index.html renders the same offline evidence in both modes. src/desktop.py checks the local manifest, controls downloads and uses a single-instance lock. packaging/windows/Atlas.cs starts the adjacent embedded runtime. There is no database server, online basemap, inference worker, review editing or network API. The optional server profile is separate and disabled.
+web/index.html renders the same offline evidence in both modes. src/desktop.py checks the local manifest, controls downloads and uses a single-instance lock. packaging/windows/Atlas.cs starts the adjacent embedded runtime. src/review.py keeps review decisions in an append-only local SQLite file. There is no database server, online basemap, inference worker or network API. The optional server profile is separate and disabled.
 
 src/scheme.py passes a live Windows light or dark change to the open desktop page. src/page.py shows a saved run in the current interface. The run folder keeps its own original page.

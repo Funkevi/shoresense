@@ -30,7 +30,7 @@ Read [the data card](DATA.md) before acquiring data. This is a development recip
 $py=Confirm-CoastPath '.local/envs/python/python.exe'
 & $py -B -m pip --isolated install --disable-pip-version-check --no-compile --only-binary=:all: --target (Confirm-CoastPath '.local/envs/python/Lib/site-packages') -r requirements.lock
 .\scripts\fetch.ps1
-& D:\Chatgpt projects\CoastVision-AI\.local\envs\python\python.exe -B src/pair.py 20240312 20240723 20250829
+& $py -B src/pair.py 20240312 20240723 20250829
 & $py -B src/coast.py
 ```
 
