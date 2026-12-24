@@ -1,6 +1,6 @@
-# Credits for the screenshots
+# Credits for the screenshots and demo video
 
-The pictures in docs/images show the ShoreSense interface with real observations from Duck, North Carolina.
+The pictures in docs/images and demo, and the demo video, show the ShoreSense interface with real observations from Duck, North Carolina.
 
 ## Beach survey
 
@@ -14,7 +14,7 @@ ShoreSense changed the data by drawing the survey lines over a satellite image a
 
 ## Satellite image
 
-Contains modified Copernicus Sentinel data 2024 and 2025. The picture is cropped, resampled and brightened for display.
+Contains modified Copernicus Sentinel data 2022, 2024, 2025 and 2026. The picture is cropped, resampled and brightened for display.
 
 ## Water level
 

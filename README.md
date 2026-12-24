@@ -9,7 +9,25 @@ Compare beach surveys with satellite images and measured water levels to see whi
 > [!NOTE]
 > This is a research preview for research use only. The repository holds the source code, tests and documentation. There is no app download yet. It does not measure erosion or set safe building distances.
 
-[Features](#features) · [Screenshots](#screenshots) · [Results](#results) · [Proof](#proof) · [Architecture](#architecture) · [Get started](#get-started) · [Limits](#limits) · [Credits](#credits)
+[Demo](#demo) · [Features](#features) · [Screenshots](#screenshots) · [Results](#results) · [Proof](#proof) · [Architecture](#architecture) · [Get started](#get-started) · [Limits](#limits) · [Credits](#credits)
+
+## Demo
+
+[![Play the ShoreSense demo video](demo/poster.jpg)](demo/shoresense-demo.mp4)
+
+**[Watch the video](demo/shoresense-demo.mp4)** (3:47, no sound) or see [all 18 screenshots](demo/README.md).
+
+All runs are at Duck, North Carolina. Each compares the waterline in Sentinel-2 images with the beach survey:
+
+| Dates | Data | Crossings compared | Typical gap |
+|---|---|---:|---:|
+| 12 March 2024, 23 July 2024, 29 August 2025 | The app's own dates | 25 of 30 | 6.8 m |
+| 17 May, 7 October, 18 November 2022 | New dates | 29 of 30 | 4.2 m |
+| 5 November 2025, 4 May 2026, 19 May 2026 | New dates | 14 of 18 | 5.5 m |
+
+The typical gap is the median distance between the image and the survey. In every comparison the image put the water too far inland.
+
+The app is built for one fixed sample. The other dates ran in separate copies with the sample settings changed and the calculations left as they are.
 
 ## Features
 
@@ -158,6 +176,7 @@ Saved runs are not part of this repository, so you will make your own. Setup on 
 ## Project layout
 
 ```text
+demo/        video and screenshots from runs on three datasets
 docs/        guide, architecture, validation, checklist, credits, screenshots
 packaging/   Windows launcher and installer source
 scripts/     setup and download commands
@@ -191,7 +210,7 @@ Folder and program names keep the project's original name, CoastVision-AI.
 
 - Beach surveys: U.S. Army Corps of Engineers Field Research Facility, Duck, North Carolina, and its contributors. Commercial use needs their written permission.
 - Water levels: NOAA National Ocean Service, station 8651370.
-- Contains modified Copernicus Sentinel data 2024 and 2025.
+- Contains modified Copernicus Sentinel data 2022, 2024, 2025 and 2026.
 
 The [full credits](docs/CREDITS.md) name every survey contributor and quote the provider's terms.
 
