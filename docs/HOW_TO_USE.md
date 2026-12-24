@@ -43,7 +43,7 @@ For the desktop source run `& $py -B src/desktop.py 4743822030c3` with the appli
 If write access fails, check the real D: folder, free space and links. Avoid moving the workspace. On memory pressure close other jobs and retry the small crop. No model is required. For a missing runtime restore the whole matching folder. Back up data, runs and .local/state to a separate verified directory inside the project before changes. Restore a copy and verify the manifest before switching versions. To retire the preview close it and retain data and runs. No system installation or uninstaller has been tested.
 
 
-## ShoreSense Windows preview 0.1.0
+## ShoreSense Windows preview 0.1.1
 
 The tested viewer uses run 4743822030c3. Launch `installed/CoastVisionAI.exe`. The unpacked copy at `dist/windows/CoastVisionAI/CoastVisionAI.exe` uses the same saved run. Neither copy is standalone outside this fixed project. The archive keeps the legacy filename ShorelineChangeTracker-0.1.0.zip. Preserve its exact name beside CoastVisionAI-Setup-x64.exe in dist/windows. Compare the three hashes against SHA256SUMS.txt before use. All files are unsigned. Do not bypass Windows protections.
 

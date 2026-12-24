@@ -10,12 +10,12 @@ Version 0.1.0 throughout. R = runs/4743822030c3. C = embedded python -B tests/ch
 |G3|Physical baseline|P and C|reopen exported data|CSV and GPKG identifiers checked with separate readers|R/transects.gpkg|verified|
 |G4|Learning|none|real dense labels|none available|docs/MODEL.md|blocked|
 |G5|Independent measurement|C|independent errors|same-profile diagnostics only|docs/VALIDATION.md|blocked|
-|G6|Review workflow|U|review history|read-only local views|src/desktop.py|pending|
+|G6|Review workflow|U|review history|reviews, conflicts and undo passed in the desktop window|tests/review_check.py, tests/desktop_check.py|verified|
 |G7|Delivery|setup --verify-install|fresh Windows standard user|local preview only|dist/windows|pending|
 |G8|Operational use|human review|signed thresholds|none|STATUS.md|blocked|
 |CoastVision-01|Pairing|P|verified matching|station time and quality retained, applicability pending|R/evidence.json|pending|
 |CoastVision-02|Geometry|C|missing preserved|517 absent, foam and independent controls pending|R/quality_exclusions.csv|pending|
-|CoastVision-03|Index|P|calibrated mask|preliminary only, scene metadata scale audit pending|R/index.tif|pending|
+|CoastVision-03|Index|P|calibrated mask|reflectance scale 0.0001 and offset -0.1 match the catalog for all three dates, and the saved index was recomputed within 3e-8. Threshold accuracy against field waterlines stays under G5|tests/scale_check.py|verified|
 |CoastVision-04|Planar sign|C|offshore at lower level|10/10, repeat normalization denied|R/profiles.csv|verified|
 |CoastVision-05|Failures|C|reject extrapolation|passed, future leakage and asset motion lack dates|tests/check.py|pending|
 |CoastVision-06a|Survey tracks|P|10 unique IDs|candidate line strings, UTM18N m|R/transects.gpkg|verified|
@@ -25,7 +25,7 @@ Version 0.1.0 throughout. R = runs/4743822030c3. C = embedded python -B tests/ch
 |CoastVision-06e|trend_intervals.csv|time split|line, dates, m/year and bounds|needs multiple seasons|none|blocked|
 |CoastVision-06f|dated asset setbacks|survey|asset, date, line, distance m|no dated road|none|blocked|
 |UI1|Themes and narrow layout|U|preserve selection|Light, Dark, System, 240 rows, 360px captured|docs/images|verified|
-|UI2|Extended UI checks|manual|live OS, full keyboard flow, long names, processing, cancellation, desktop export parity|not fully tested|web/index.html|pending|
+|UI2|Extended UI checks|manual|live OS, full keyboard flow, long names, processing, cancellation, desktop export parity|live system theme, keyboard review, 1,000 character reason, cancelled processing and CSV parity passed|tests/desktop_check.py, tests/matrix.py|verified|
 |Release|Public distribution|audit|terms, clean setup, links and diagrams|redistribution and diagram rendering open|ORIGIN.md|blocked|
 |G7a|Local installation|Setup --verify-install then installed EXE --capture|hash match and exit 0|passed on development PC, run 4743822030c3|dist/windows/SHA256SUMS.txt|verified|
 |Docs|Relative Markdown references|local file check|targets exist|passed, installed run ID aligned|docs/HOW_TO_USE.md|verified|

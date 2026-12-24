@@ -3,7 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Windows.Forms;
-[assembly:System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("0.1.1.0")]
 [assembly:System.Reflection.AssemblyProduct("ShoreSense")]
 class Setup {
  const string root=@"D:\Chatgpt projects\CoastVision-AI";
@@ -15,7 +15,7 @@ class Setup {
    string parent=root+@"\dist\windows";
    if(!String.Equals(AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'), parent, StringComparison.OrdinalIgnoreCase))throw new IOException();
    failure = 11;
-   string zip=parent+@"\ShorelineChangeTracker-0.1.0.zip";
+   string zip=parent+@"\ShorelineChangeTracker-0.1.1.zip";
    for(string p=zip;p!=null;p=Path.GetDirectoryName(p))
      if((File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)throw new IOException();
    failure = 12;

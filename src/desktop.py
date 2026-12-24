@@ -8,6 +8,9 @@ for file,h in manifest['outputs'].items():
     if digest(safe(folder+file))!=h:raise ValueError('changed output')
 state=safe('.local/state')
 os.environ['QTWEBENGINE_CHROMIUM_FLAGS']=f'--disable-gpu --disable-background-networking --disable-component-update --disable-crash-reporter --disk-cache-size=0 --disable-logging'
+if os.environ.get('QT_QPA_PLATFORM')=='offscreen':
+    # Hidden captures have no system fonts unless Qt is told where they are.
+    os.environ.setdefault('QT_QPA_FONTDIR',os.path.join(os.environ.get('SystemRoot','C:\\Windows'),'Fonts'))
 from PySide6.QtWidgets import QApplication
 from PySide6.QtCore import QUrl,QTimer,QLockFile
 from PySide6.QtWebEngineCore import QWebEngineProfile,QWebEnginePage,QWebEngineSettings
@@ -32,6 +35,8 @@ class Page(QWebEnginePage):
             tmp.replace(prefs)
         elif '--capture' in sys.argv:print(msg[:200])
 page=Page(profile,view)
+from scheme import follow_device_theme
+follow_device_theme(app,page)
 view.setPage(page)
 inject=QWebEngineScript()
 inject.setWorldId(0)
@@ -61,8 +66,8 @@ layout.setContentsMargins(0, 0, 0, 0)
 layout.setSpacing(0)
 if store.revisions:
     button = QPushButton('Review observations (Ctrl+R)')
-    button.setStyleSheet('QPushButton {background:#09254A;color:white;padding:9px;'
-                         'border:2px solid #09254A} QPushButton:focus {border-color:#FF973D}')
+    button.setStyleSheet('QPushButton {background:#BA4800;color:white;padding:9px;'
+                         'border:2px solid #BA4800} QPushButton:focus {border-color:#FFFFFF}')
     button.clicked.connect(review_action.trigger)
     layout.addWidget(button)
 layout.addWidget(view, 1)
@@ -102,6 +107,7 @@ if '--capture' in sys.argv:
         QTimer.singleShot(350,app.quit)
     view.loadFinished.connect(lambda ok:QTimer.singleShot(1700,capture) if ok else app.exit(3))
     QTimer.singleShot(15000,lambda:app.exit(4))
-view.load(QUrl.fromLocalFile(str(safe(folder+'index.html'))))
+from page import compose
+page.setHtml(compose(safe('runs/'+run)),QUrl.fromLocalFile(str(safe(folder+'index.html'))))
 window.show()
 sys.exit(app.exec())

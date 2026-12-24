@@ -1,8 +1,8 @@
 . .\scripts\bootstrap.ps1
 foreach($dir in 'runs','data/raw','docs/images'){[void][IO.Directory]::CreateDirectory((Confirm-CoastPath $dir))}
-$registry=Get-Content sources.json -Raw|ConvertFrom-Json -AsHashtable
+$registry=Get-Content sources.json -Raw|ConvertFrom-Json
 foreach($name in 'survey','gauge','scene','crop'){
- $record=$registry[$name]
+ $record=$registry.$name
  $file=Confirm-CoastPath ("data/raw/"+$name+$record.ext)
  if(Test-Path -LiteralPath $file){continue}
  $part=Confirm-CoastPath "data/raw/$name.partial"

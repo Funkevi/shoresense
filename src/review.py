@@ -99,17 +99,17 @@ def make_dialog(store, parent, *, dark=False):
     for label in (evidence, status):
         label.setTextFormat(Qt.TextFormat.PlainText)
     style = """
-        QDialog {background:#F2F7FF;color:#09254A}
+        QDialog {background:#FFFFFF;color:#09254A}
         QLabel {color:#09254A}
         QLineEdit,QComboBox,QPlainTextEdit,QPushButton {
-            background:#FFFFFF;color:#09254A;border:1px solid #6985A7;padding:6px}
-        QComboBox QAbstractItemView {background:#FFFFFF;color:#09254A;selection-background-color:#1458C8;selection-color:white}
+            background:#F2F7FF;color:#09254A;border:1px solid #6985A7;padding:6px}
+        QComboBox QAbstractItemView {background:#F2F7FF;color:#09254A;selection-background-color:#1458C8;selection-color:white}
         QPushButton:focus,QLineEdit:focus,QComboBox:focus,QPlainTextEdit:focus {
-            border:2px solid #BA4800}
+            border:2px solid #1458C8}
     """
     if dark:
-        for light, navy in (('#F2F7FF', '#071A33'), ('#09254A', '#FFFFFF'),
-                            ('#FFFFFF', '#102B50'), ('#BA4800', '#FF973D')):
+        for light, navy in (('#FFFFFF', '#071A33'), ('#09254A', '#FFFFFF'),
+                            ('#F2F7FF', '#102B50'), ('2px solid #1458C8', '2px solid #90C5FF')):
             if light == '#09254A':
                 navy = 'white'
             style = style.replace(light, navy)

@@ -13,13 +13,14 @@ for row in sums:
     with path.open('rb') as f:
         assert hashlib.file_digest(f,'sha256').hexdigest()==expected.lower(),name
 assert digest(safe('installed/CoastVisionAI.exe'))==digest(safe(dist+'CoastVisionAI/CoastVisionAI.exe'))
-with zipfile.ZipFile(safe(dist+'ShorelineChangeTracker-0.1.0.zip')) as archive:
+with zipfile.ZipFile(safe(dist+'ShorelineChangeTracker-0.1.1.zip')) as archive:
     assert archive.read('run.txt').decode().strip()==run
-    for file in ('desktop.py', 'review.py'):
+    for file in ('desktop.py', 'review.py', 'scheme.py', 'page.py'):
         packaged = archive.read('runtime/' + file)
         assert packaged == safe('installed/runtime/' + file).read_bytes()
         assert packaged == safe('dist/windows/CoastVisionAI/runtime/' + file).read_bytes()
         assert packaged == safe('src/' + file).read_bytes()
+    assert archive.read('web/index.html') == safe('web/index.html').read_bytes() == safe('installed/web/index.html').read_bytes()
     assert len({s.casefold() for s in archive.namelist()})==len(archive.namelist())
     assert not any(s.lower().endswith(('.nc','.tif','.csv','.gpkg','.sqlite')) for s in archive.namelist())
     assert archive.testzip() is None

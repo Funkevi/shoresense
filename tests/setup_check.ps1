@@ -10,7 +10,7 @@ $beforeViewer = (Get-FileHash -LiteralPath $installedViewer).Hash
 $beforeRun = (Get-FileHash -LiteralPath $installedRun).Hash
 $start = [Diagnostics.ProcessStartInfo]::new($installer)
 $start.WorkingDirectory = Confirm-CoastPath 'dist/windows'
-$start.ArgumentList.Add('--verify-install')
+$start.Arguments = '--verify-install'
 $start.UseShellExecute = $false
 $start.CreateNoWindow = $true
 $process = [Diagnostics.Process]::Start($start)

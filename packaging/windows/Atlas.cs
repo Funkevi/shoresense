@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Diagnostics;
 using System.Windows.Forms;
-[assembly:System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("0.1.1.0")]
 [assembly:System.Reflection.AssemblyProduct("ShoreSense")]
 class Atlas {
  const string root=@"D:\Chatgpt projects\CoastVision-AI";

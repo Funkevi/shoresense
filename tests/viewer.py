@@ -17,7 +17,8 @@ v.settings().setAttribute(QWebEngineSettings.LocalContentCanAccessRemoteUrls,Fal
 v.settings().setAttribute(QWebEngineSettings.LocalStorageEnabled,False)
 v.resize(1220,1030)
 p=safe('runs/4743822030c3/index.html')
-v.load(QUrl.fromLocalFile(str(p)))
+from page import compose
+v.setHtml(compose(p.parent),QUrl.fromLocalFile(str(p)))
 v.show()
 def wait(cond):
     for i in range(200):
