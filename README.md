@@ -13,9 +13,9 @@ Compare beach surveys with satellite images and measured water levels to see whi
 
 ## Demo
 
-[![Play the ShoreSense demo video](demo/poster.jpg)](demo/shoresense-demo.mp4)
+![Animated preview of ShoreSense running on three datasets, at double speed](demo/preview.gif)
 
-**[Watch the video](demo/shoresense-demo.mp4)** (3:47, no sound) or see [all 18 screenshots](demo/README.md).
+**[Download the full video](https://github.com/Funkevi/shoresense/raw/main/demo/shoresense-demo.mp4)** (mp4, 3:47, 10 MB, no sound) or see [all 18 screenshots](demo/README.md).
 
 All runs are at Duck, North Carolina. Each compares the waterline in Sentinel-2 images with the beach survey:
 

@@ -1,8 +1,8 @@
 # ShoreSense demo
 
-[![Play the ShoreSense demo video](poster.jpg)](shoresense-demo.mp4)
+![Animated preview of ShoreSense running on three datasets, at double speed](preview.gif)
 
-**[Watch the video](shoresense-demo.mp4)** (3:47, no sound) · [Back to the project](../README.md)
+**[Download the full video](https://github.com/Funkevi/shoresense/raw/main/demo/shoresense-demo.mp4)** (mp4, 3:47, 10 MB, no sound) · [Back to the project](../README.md)
 
 ## What was run
 
