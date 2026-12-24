@@ -4,13 +4,11 @@ Compare beach survey profiles with a satellite image and measured water levels t
 
 At Duck, North Carolina, on 23 July 2024, survey line 1337 crossed the reference elevation at 104.47 m offshore. The same profile crossed the gauge elevation at 102.71 m. Those are two points on one beach profile, so the difference alone tells us nothing about erosion.
 
-![Light theme. Line 1337 is highlighted beside the water levels and measured beach shape.](docs/images/overview.png)
-
 **Windows x64 research preview 0.1.1** · [How to use](docs/HOW_TO_USE.md) · [Five-minute walkthrough](#five-minute-walkthrough) · [Troubleshooting](#troubleshooting) · [Validation](docs/VALIDATION.md)
 
 ## Open the preview
 
-There is no public download. On the prepared Windows workstation open **installed → CoastVisionAI.exe** in the CoastVision-AI folder. To open the saved web view offline, use `runs/4743822030c3/index.html`. The saved web view keeps the page it was made with, so its colours are older than those of the desktop app. The data is the same.
+There is no public download. This repository holds the source code and documentation. The app packages and source data are not included. On the prepared Windows workstation open **installed → CoastVisionAI.exe** in the CoastVision-AI folder. To open the saved web view offline, use `runs/4743822030c3/index.html`. The saved web view keeps the page it was made with, so its colours are older than those of the desktop app. The data is the same.
 
 The installed viewer uses the existing study files. The installer checks and unpacks a matching ZIP. The ZIP contains the viewer and its runtime, and still requires the original project data. Neither package is approved for redistribution. [Installation and recovery](docs/HOW_TO_USE.md#shoresense-windows-preview-011) explain the stable filenames.
 
@@ -23,10 +21,6 @@ The installed viewer uses the existing study files. The installer checks and unp
 5. **Find the results.** Choose **Profiles CSV** for a spreadsheet-readable copy of all 33 lines. The original stays in `runs/4743822030c3/profiles.csv`. Desktop copies go to `runs/4743822030c3-profiles.csv`. **Run manifest** lists the source and output checksums.
 
 In **Theme**, choose **Light**, **Dark** or **System**. System follows the operating system. Desktop remembers your selection. A browser that blocks local storage applies it to the current window only.
-
-![Dark theme. The selected line is now -91 and its dashed time marker is later in the day.](docs/images/analysis.png)
-
-[View the System setting](docs/images/system.png) · [Small-screen view](docs/images/narrow.png)
 
 ## Troubleshooting
 
@@ -70,6 +64,6 @@ flowchart LR
 
 [Architecture](docs/ARCHITECTURE.md) · [Data card](docs/DATA.md) · [Model card](docs/MODEL.md) · [Origins and terms](ORIGIN.md)
 
-No model training, telemetry, cloud service or public release. No source license granted here. Contains modified Copernicus Sentinel data 2024, NOAA NOS observations and USACE FRF research data. Keep screenshots local pending publication review. Intended repository Funkevi/shoresense. The internal name remains CoastVision-AI.
+No model training, telemetry, cloud service or public app release. No source license granted here. Contains modified Copernicus Sentinel data 2024, NOAA NOS observations and USACE FRF research data. Screenshots are left out of this repository until their review is finished. The internal name remains CoastVision-AI.
 
 [Three-date comparison](docs/COMPARISON.md) · Run tests/series_check.py with the prepared Python to recheck timestamps, survey crossings, exclusions and palette contrast.
