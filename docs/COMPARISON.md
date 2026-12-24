@@ -1,0 +1,5 @@
+## Three-date comparison • 2026-12-22
+
+Select a line and read **Image crossings**. The map, tide curve and field chart show July 2024. The table compares March and July 2024 with August 2025. Raw is the first and only accepted zero crossing of the normalized difference water index. Field is the surveyed elevation profile intersected at the tide gauge height. A dash means no eligible comparison. The delta is signed offshore distance in metres. All 25 eligible image positions were landward. No adjustment was fitted to remove that bias. The July Profiles CSV is separate from shoreline_observations.csv in the run directory.
+
+Acquisition uses src/pair.py with dates 20240312 20240723 20250829 after the original research inputs are in place. It uses public Earth Search tile times and Planetary Computer crops. The program checks the acquisition, baseline, orbit and tile portion of the product ID. Generation timestamps may differ. On provider changes review the local .source hashes and terms before replaying.

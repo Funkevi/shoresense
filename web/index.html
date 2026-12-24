@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>ShoreSense</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#F2F7FF;color:#09254A;font:16px 'Segoe UI',sans-serif}header,main,footer{padding:18px 4%}header{background:#09254A;color:white;display:flex;align-items:center;gap:25px}header strong{font-size:23px}small,label{font-size:13px;letter-spacing:1px;font-weight:600}header small{margin-left:auto;color:#BCD7FF}main{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}section{background:white;padding:20px;border-radius:14px;min-width:0}h1{margin:0 0 8px;font-size:26px}p{margin:9px 0 15px;line-height:1.5}select,button{font:inherit;padding:8px 12px;border:1px solid #39577B;border-radius:6px;background:white;color:#09254A}#map{width:100%;height:440px;background:#09254A;margin:14px 0;border-radius:8px}#chart{width:100%;background:#F2F7FF;border-radius:8px}aside{background:#FFF0E4;padding:12px;border-left:4px solid #FF973D;margin:14px 0}a{color:#1458C8;font-weight:600;margin-right:14px}footer{font-size:13px;padding-top:0}summary{cursor:pointer}#metrics{font-size:22px;font-weight:600} @media(max-width:800px){main{display:block}section{margin-bottom:15px}header small{display:none}#map{height:340px}}</style>
+<script>
+const root=document.documentElement, scheme=matchMedia('(prefers-color-scheme: dark)'), key='CoastVision-AI.theme'
+function applyTheme(mode){
+ root.dataset.mode=['Light','Dark','System'].includes(mode)?mode:'System'
+ root.dataset.dark=root.dataset.mode==='Dark'||(root.dataset.mode==='System'&&scheme.matches)
+}
+try{applyTheme(window.desktopMode||localStorage.getItem(key))}catch{applyTheme('System')}
+scheme.onchange=()=>{if(root.dataset.mode==='System')applyTheme('System')}
+</script>
+<style>
+:root{--bg:#F2F7FF;--panel:#FFFFFF;--ink:#09254A;--muted:#39577B;--edge:#6985A7;--accent:#1458C8;--focus:#BA4800;--sand:#FFF0E4;--axis:#39577B;--plot:#F2F7FF;--sea:#1458C8;--map:#09254A;--error:#9F3900;color-scheme:light}
+:root[data-dark=true]{--bg:#071A33;--panel:#102B50;--ink:#FFFFFF;--muted:#BCD7FF;--edge:#7496BF;--accent:#90C5FF;--focus:#FF973D;--sand:#492308;--axis:#BCD7FF;--plot:#071A33;--sea:#90C5FF;--error:#FFAB67;color-scheme:dark}
+body{background:var(--bg);color:var(--ink)}section,button,select{background:var(--panel);color:var(--ink);border-color:var(--edge)}
+button,select,summary,a{min-height:44px}a{display:inline-flex;align-items:center;color:var(--accent)}summary{padding-top:9px}aside{background:var(--sand);font-size:14px}
+header{background:#09254A;flex-wrap:wrap;gap:14px}header label{margin-left:auto}header strong{display:flex;gap:10px;align-items:center}header select{margin-left:8px}main{grid-template-columns:1.15fr 1fr;align-items:start;padding:16px 3%}h1{font-size:21px}hr{border:0;border-top:1px solid var(--edge)}#map{height:530px;background:var(--map)}#chart,#history{background:var(--plot);width:100%}svg text{fill:var(--ink)}#chart polyline{stroke:var(--accent)}#chart path:first-child{stroke:var(--axis)}#chart path:nth-child(2){stroke:var(--sea)}#history{margin-top:9px}#chart{max-height:155px}#metrics{font-size:19px}#info{font-size:14px;color:var(--muted)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--edge)}.scroll{max-height:210px;overflow:auto} #storage{color:#FF973D}#export{background:var(--accent);color:var(--panel);border-radius:7px;padding:0 16px}
+@media(max-width:800px){main{display:block}#map{height:355px}header label{margin:0}section{padding:14px}header{gap:8px}select,button{margin:4px 0}header strong{width:100%}body{overflow-wrap:anywhere}}
+header strong{min-width:0;line-height:1.2;text-wrap:balance}header svg{flex-shrink:0}@media(max-width:480px){header strong{font-size:20px}}header :focus-visible{outline-color:#FF973D}aside{border-color:var(--focus)}#export{border:2px solid var(--accent)}#series{font-size:14px}#series td{text-align:right}#series td:first-child{text-align:left}#series th{font-size:13px}#map{height:390px} @media(max-width:480px){#map{height:330px}#series td,#series th{padding:3px}}</style><header><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#FF973D" stroke-width="3" d="M2 14Q9 3 16 14T30 14M2 22Q9 11 16 22T30 22"/></svg> ShoreSense</strong><span>Duck, NC · 23 Jul 2024</span><small>FIELD REVIEW</small><label>Theme<select id="theme"><option>System</option><option>Light</option><option>Dark</option></select></label><span id="storage" role="status"></span></header>
+<main><section><h1>1 &nbsp; Survey footprint</h1><label for="lines">FRF profile &nbsp;</label><select id="lines"></select> <button id="toggle">Hide overlay</button>
+<svg id="map" role="img" aria-label="Duck survey tracks on Sentinel imagery" viewBox="0 0 181 212"><image href="scene.png" width="181" height="212"/><g id="overlay"></g></svg>
+<b>Orange</b> selected · <b>White</b> other candidates · North up<br>Approximate overlay · Sentinel-2 · 10 m grid
+<hr><h1>Image crossings · <span id="lineName"></span></h1>
+<table id="series"><thead><tr><th>UTC date</th><th>Raw m</th><th>Field m</th><th>Δ m</th></tr></thead><tbody id="pairs"></tbody></table>
+<p id="pairNote"></p><small>Δ = image minus field. Negative values are landward. July map and charts stay fixed.</small>
+</section>
+<section><h1>2 &nbsp; Water level</h1><div id="tide"></div><svg id="history" viewBox="0 0 440 114" role="img" aria-label="July 23 measured gauge heights in metres NAVD88 by UTC hour"></svg><small>UTC · Solid marker = scene · Dashed = profile</small><details><summary>Water levels table</summary><div class="scroll" tabindex="0"><table><thead><tr><th>23 July UTC</th><th>m NAVD88</th></tr></thead><tbody id="values"></tbody></table></div></details><details><summary>Source and quality</summary><p id="meta" style="overflow-wrap:anywhere"></p></details><hr>
+<h1>3 &nbsp; Field profile</h1><svg id="chart" role="img" aria-label="Survey elevation against offshore distance" viewBox="0 0 440 172"></svg><div id="metrics"></div><p id="info"></p>
+<aside>Research only. Raw crossings may include foam. Gauge suitability and absolute alignment need review. No corrected trend or setback.</aside>
+<a id="export" href="profiles.csv" download>Profiles CSV</a><a href="manifest.json">Run manifest</a>
+<div id="notice" role="status"></div><details><summary>Help</summary><b>ShoreSense</b><p>Raw means the observed image waterline. Corrected means its estimated position at a common water level. Only the exploratory raw crossing is shown. Uncertainty has not been established. Select a line to inspect measured elevations. Distances increase offshore from the FRF origin. The blue line uses a station reading for comparison. See docs/HOW_TO_USE.md for limits and export instructions.</p></details></section></main>
+<footer>Contains modified Copernicus Sentinel data 2024 · NOAA NOS · <a href="credits.txt">USACE FRF & contributors</a> Research use only</footer>
+<script>
+const d=DATA_HERE, rows=d.rows.filter(r=>r.candidate), el=id=>document.getElementById(id)
+el('tide').textContent=d.level.toFixed(3)+' m NAVD88 · NOAA '+d.station.id+' · 16:00 UTC'
+el('meta').textContent=d.scene+' • '+d.time+' • gauge precedes tile time by '+d.lag.toFixed(3)+' s • flags '+d.flags+' • '+d.valid+' / '+d.pixels+' pixels pass preliminary mask'
+for(const r of rows)el('lines').add(new Option('Line '+r.id,r.id))
+function draw(){
+const r=rows[el('lines').selectedIndex];if(!r)return
+el('overlay').innerHTML=rows.map(a=>'<polyline fill="none" stroke="'+(a===r?'#FF973D':'white')+'" stroke-width="'+(a===r?1.6:.45)+'" points="'+a.points.map(p=>p.slice(0,2).join(',')).join(' ')+'"/>').join('')
+const pts=r.points.filter(p=>Math.abs(p[2]-r.ref)<45),X=x=>224+(x-r.ref)*4,Y=z=>78-z*16
+el('chart').innerHTML='<path d="M40 78H410" stroke="#39577B"/><path d="M40 '+Y(d.level)+'H410" stroke="#1458C8" stroke-dasharray="5 3"/><polyline fill="none" stroke="#1458C8" stroke-width="3" points="'+pts.map(p=>X(p[2])+','+Y(p[3])).join(' ')+'"/><g font-size="13" fill="#09254A"><text x="8" y="18">Elevation (m NAVD88)</text><text x="12" y="82">0</text><text x="40" y="159">'+(r.ref-45).toFixed(0)+' m</text><text x="152" y="159">Offshore distance →</text><text x="373" y="159">'+(r.ref+45).toFixed(0)+' m</text></g>'
+el('metrics').textContent=r.ref.toFixed(2)+' m at zero NAVD88'
+const point=pts.reduce((a,b)=>Math.abs(a[2]-r.ref)<Math.abs(b[2]-r.ref)?a:b)
+const fmt=x=>x==null?'—':x.toFixed(2)
+const selected=d.series.filter(a=>a.line===r.id)
+el('lineName').textContent=r.id
+el('pairs').innerHTML=selected.map(a=>'<tr><td>'+a.day.replace(/(....)(..)(..)/,'$1-$2-$3')+'</td><td>'+fmt(a.raw_m)+'</td><td>'+fmt(a.field_m)+'</td><td>'+fmt(a.error_m)+'</td></tr>').join('')
+el('pairNote').textContent=selected.filter(a=>a.error_m==null).map(a=>a.day+' withheld · '+(a.reason==='ok'?a.field_quality:a.reason)).join(' ')||'All three dates paired for comparison.'
+timeline(point);el('info').textContent='At gauge elevation (blue) · '+r.wet.toFixed(2)+' m. Local slope '+r.slope.toFixed(3)+' m/m. Nearest survey point '+new Date(point[4]*1000).toISOString().slice(11,19)+' UTC.'
+}
+el('theme').value=root.dataset.mode
+el('theme').onchange=e=>{applyTheme(e.target.value);if(window.desktopMode)console.info('TTA_THEME_'+root.dataset.mode);else try{localStorage.setItem(key,root.dataset.mode)}catch{el('storage').textContent='Theme applies to this window only.'}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details').forEach(n=>n.open=false)})
+const tx=t=>38+(t-d.tides[0][0])/86400*380,ty=h=>52-h*52
+function timeline(point){
+ const path=d.tides.map(([t,h],i)=>h===null?'':((i&&d.tides[i-1][1]!==null&&t-d.tides[i-1][0]===360)?'L':'M')+tx(t)+' '+ty(h)).join(' ')
+ const at=tx(Date.parse(d.time)/1000)
+ el('history').innerHTML='<path stroke="var(--axis)" d="M38 52H418"/><path fill="none" stroke-width="2.5" stroke="var(--sea)" d="'+path+'"/><path stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="2" d="M'+tx(point[4])+' 5v88"/><path stroke="var(--ink)" stroke-width="2" d="M'+at+' 5v88"/>'+[0,6,12,18,24].map(h=>'<text x="'+(38+h*380/24)+'" y="108" font-size="13" text-anchor="middle">'+h+'h</text>').join('')+[-.5,0,.5].map(h=>'<text font-size="12" x="5" y="'+(ty(h)+4)+'">'+h+'</text>').join('')
+}
+el('values').innerHTML=d.tides.map(([t,h])=>'<tr><td>'+new Date(t*1000).toISOString().slice(11,16)+'</td><td>'+(h===null?'Missing':h.toFixed(3))+'</td></tr>').join('')
+el('export').onclick=()=>{el('notice').textContent='Saved run contains profiles.csv. The original remains available if copying is canceled.'}
+el('lines').onchange=draw;draw()
+el('toggle').onclick=()=>{let s=el('overlay').style;s.display=s.display?'':'none';el('toggle').textContent=s.display?'Show overlay':'Hide overlay'}
+</script></html>
+
+
+

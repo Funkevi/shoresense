@@ -1,0 +1,22 @@
+{
+  "crop": {
+    "url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-75.758,36.175,-75.738,36.194.tif?collection=sentinel-2-l2a&item=S2B_MSIL2A_20240723T154819_R054_T18SVF_20240723T201329&assets=B03&assets=B08&assets=SCL&assets=B04&assets=B02&asset_as_band=true&dst_crs=EPSG%3A32618&max_size=256",
+    "sha256": "abfb68c4dae0c682b19e373a3f064ce408ac307c81ca429147a9afd1bc7fbd4d",
+    "ext": ".tif"
+  },
+  "gauge": {
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&begin_date=20240723&end_date=20240723&datum=NAVD&station=8651370&time_zone=gmt&units=metric&format=json",
+    "sha256": "a3f32dd136750d82a8a508fb027d80b5845936010258a52376e525bd7ae631d1",
+    "ext": ".json"
+  },
+  "scene": {
+    "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2B_MSIL2A_20240723T154819_R054_T18SVF_20240723T201329",
+    "sha256": "f0831131393ea8052953ac99997f4d2dda3946d91a96bfa8e96b3cc2d1f41652",
+    "ext": ".json"
+  },
+  "survey": {
+    "url": "https://chlthredds.erdc.dren.mil/thredds/fileServer/frf/geomorphology/elevationTransects/survey/data/FRF_geomorphology_elevationTransects_survey_20240723.nc",
+    "sha256": "e1125ad19e5118ede7516c6106602581201ac3acc28f8c433a1d8fafeebaae1e",
+    "ext": ".nc"
+  }
+}
